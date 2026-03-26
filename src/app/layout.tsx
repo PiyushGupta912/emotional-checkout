@@ -18,7 +18,7 @@ const themeBootScript = `(() => {
 
 export const metadata: Metadata = {
   title: "Emotional Checkout",
-  description: "Cashier-style Spotify mood recommendations with a printable receipt reveal.",
+  description: "Cashier-style mood recommendations with a printable receipt reveal.",
 };
 
 export default function RootLayout({

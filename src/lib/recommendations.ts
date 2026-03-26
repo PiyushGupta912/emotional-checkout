@@ -1,7 +1,6 @@
 ﻿import { MOOD_COPY } from "@/lib/constants";
 import { getCuratedTrackSeeds } from "@/lib/catalog";
 import { deriveMoodProfile } from "@/lib/mood";
-import { getClientCredentialsToken, searchTracks, toCandidateTrack } from "@/lib/spotify";
 import { hashToUnitInterval } from "@/lib/utils";
 import type {
   CandidateTrack,
@@ -157,50 +156,6 @@ function dedupeAndSelect(candidates: CandidateTrack[]) {
   return selected;
 }
 
-async function enrichWithSpotifyCatalog(
-  seed: {
-    key: string;
-    name: string;
-    artists: string[];
-    album: string;
-    year: string;
-    weight: number;
-  },
-  language: SupportedLanguage,
-  appToken: string | null,
-) {
-  const fallback = buildCuratedCandidate(seed, language);
-
-  if (!appToken) {
-    return fallback;
-  }
-
-  try {
-    const query = `track:"${seed.name}" artist:"${seed.artists[0]}"`;
-    const results = await searchTracks(query, language, appToken);
-    const match = results.find(
-      (track) =>
-        track.name.toLowerCase().includes(seed.name.toLowerCase()) &&
-        track.artists.some((artist) =>
-          seed.artists.some((seedArtist) =>
-            artist.name.toLowerCase().includes(seedArtist.toLowerCase()),
-          ),
-        ),
-    );
-
-    if (!match) {
-      return fallback;
-    }
-
-    return {
-      ...toCandidateTrack(match, language, seed.weight, query),
-      source: "spotify" as const,
-    };
-  } catch {
-    return fallback;
-  }
-}
-
 export async function buildReceiptResult(
   request: RecommendationRequest,
 ): Promise<ReceiptResult> {
@@ -208,10 +163,7 @@ export async function buildReceiptResult(
   const language = request.answers.language;
   const createdAt = new Date().toISOString();
   const seeds = getCuratedTrackSeeds(language, mood.mood, request.surprise);
-  const appToken = await getClientCredentialsToken();
-  const candidates = await Promise.all(
-    seeds.map((seed) => enrichWithSpotifyCatalog(seed, language, appToken)),
-  );
+  const candidates = seeds.map((seed) => buildCuratedCandidate(seed, language));
   const selected = dedupeAndSelect(candidates).slice(0, 10);
   const copy = MOOD_COPY[mood.mood];
 
@@ -229,7 +181,7 @@ export async function buildReceiptResult(
       footer: copy.footer,
     },
     meta: {
-      generatedWith: appToken ? "spotify-catalog" : "curated-library",
+      generatedWith: "curated-library",
     },
   };
 }

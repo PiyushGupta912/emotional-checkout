@@ -13,6 +13,7 @@ import {
   QUIZ_QUESTIONS,
   RECEIPT_IDLE_LINES,
 } from "@/lib/constants";
+import { buildReceiptResult } from "@/lib/recommendations";
 import { buildReceiptPreviewLines } from "@/lib/utils";
 import type { QuizAnswers, ReceiptResult } from "@/lib/types";
 
@@ -41,23 +42,13 @@ export function QuizExperience() {
     setPrinterState("printing");
 
     try {
-      const response = await fetch("/api/recommendations", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          answers,
-          surprise: forceSurprise,
-        }),
+      await new Promise((resolve) => window.setTimeout(resolve, 280));
+
+      const result = await buildReceiptResult({
+        answers,
+        surprise: forceSurprise,
       });
 
-      if (!response.ok) {
-        const payload = (await response.json()) as { error?: string };
-        throw new Error(payload.error ?? "Unable to print your receipt.");
-      }
-
-      const result = (await response.json()) as ReceiptResult;
       setGeneratedResult(result);
       setResult(result);
       window.setTimeout(() => setPrinterState("complete"), 400);
@@ -105,7 +96,7 @@ export function QuizExperience() {
           </div>
 
           <div className="rounded-[1.6rem] border border-[var(--screen-border)] bg-[var(--screen-panel)] px-4 py-4 text-sm text-[var(--screen-soft)] backdrop-blur">
-            No login, no account linking. This version stays mood-first and pulls from curated shelves of recognizable artists.
+            GitHub Pages friendly, fully static, and still mood-first. No login, no backend, just curated shelves of recognizable artists.
           </div>
 
           <div className="rounded-[1.6rem] border border-[var(--screen-border)] bg-[var(--screen-panel)] p-5 backdrop-blur sm:p-6">
