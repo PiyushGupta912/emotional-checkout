@@ -1,0 +1,105 @@
+﻿@import "tailwindcss";
+
+:root {
+  --bg: #f5ecdf;
+  --wash: rgba(255, 209, 171, 0.5);
+  --wash-strong: rgba(124, 193, 168, 0.35);
+  --ink: #21170f;
+  --muted: rgba(59, 42, 31, 0.7);
+  --border: rgba(65, 46, 30, 0.14);
+  --surface-strong: rgba(255, 249, 241, 0.72);
+  --monitor-shell: linear-gradient(180deg, #7a5b44, #4d392b);
+  --screen: linear-gradient(180deg, rgba(255, 251, 246, 0.96), rgba(243, 231, 217, 0.94));
+  --screen-ink: #261b14;
+  --screen-soft: rgba(70, 53, 40, 0.82);
+  --screen-muted: rgba(105, 83, 64, 0.72);
+  --screen-border: rgba(67, 48, 33, 0.12);
+  --screen-panel: rgba(255, 255, 255, 0.44);
+  --screen-panel-strong: rgba(255, 255, 255, 0.68);
+  --screen-panel-muted: rgba(75, 55, 37, 0.1);
+  --screen-shadow: rgba(86, 62, 41, 0.16);
+  --machine: rgba(255, 249, 243, 0.72);
+  --machine-accent: linear-gradient(180deg, #d4c0ad, #bcaa97);
+  --paper-shell: rgba(255, 255, 255, 0.3);
+  --paper: #fff8ef;
+  --paper-ink: rgba(59, 44, 33, 0.85);
+  --paper-ink-strong: #2f2218;
+  --paper-muted: rgba(88, 68, 51, 0.65);
+  --panel-muted: rgba(55, 39, 26, 0.14);
+  --accent: #ec8d5d;
+  --accent-ink: #2e1a11;
+}
+
+html[data-theme="dark"] {
+  --bg: #120f12;
+  --wash: rgba(244, 137, 86, 0.18);
+  --wash-strong: rgba(75, 166, 136, 0.18);
+  --ink: #f1ebe6;
+  --muted: rgba(236, 221, 208, 0.7);
+  --border: rgba(255, 255, 255, 0.08);
+  --surface-strong: rgba(22, 18, 21, 0.72);
+  --monitor-shell: linear-gradient(180deg, #2c2626, #1b1716);
+  --screen: radial-gradient(circle at top, rgba(106, 230, 193, 0.13), transparent 35%), #07110f;
+  --screen-ink: #edf4ef;
+  --screen-soft: rgba(205, 221, 215, 0.8);
+  --screen-muted: rgba(140, 177, 165, 0.6);
+  --screen-border: rgba(255, 255, 255, 0.1);
+  --screen-panel: rgba(255, 255, 255, 0.05);
+  --screen-panel-strong: rgba(255, 255, 255, 0.08);
+  --screen-panel-muted: rgba(255, 255, 255, 0.1);
+  --screen-shadow: rgba(0, 0, 0, 0.38);
+  --machine: rgba(26, 21, 23, 0.88);
+  --machine-accent: linear-gradient(180deg, #262122, #181314);
+  --paper-shell: rgba(255, 255, 255, 0.04);
+  --paper: #fbf3e8;
+  --paper-ink: rgba(49, 34, 24, 0.86);
+  --paper-ink-strong: #24170f;
+  --paper-muted: rgba(94, 72, 53, 0.68);
+  --panel-muted: rgba(255, 255, 255, 0.14);
+  --accent: #ef9762;
+  --accent-ink: #26150d;
+}
+
+@theme inline {
+  --font-sans: "Bahnschrift", "Aptos", "Segoe UI", sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, var(--wash), transparent 30%),
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.08), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 30%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(236, 141, 93, 0.3);
+}
